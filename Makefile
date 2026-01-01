@@ -20,7 +20,7 @@ GOMOD_OBJS		= gomod_parser.o
 GOMOD_LIBNAME	= libtree-sitter-gomod.dylib
 GOMOD_DYLIB		= $(SYNTAX_DIR)/$(GOMOD_LIBNAME)
 
-OSXFLAGS = -arch arm64 -arch x86_64 -mmacosx-version-min=11.6
+OSXFLAGS = -arch arm64 -arch x86_64 -mmacosx-version-min=13
 
 CFLAGS = -O3 -Wall -Wextra -Wno-unused -Wno-unused-parameter -fPIC
 CXXFLAGS = -O3 -Wall -Wextra -Wno-unused -Wno-unused-parameter -fPIC
