@@ -19,6 +19,9 @@
 (method_declaration
   name: (field_identifier) @identifier.method)
 
+(method_elem
+  name: (field_identifier) @identifier.method)
+
 (type_spec name: (type_identifier) @identifier.type.struct (struct_type))
 
 (type_spec name: (type_identifier) @identifier.type.protocol (interface_type))
@@ -32,8 +35,14 @@
 ((type_identifier) @identifier.core
   (#match? @identifier.core "^(uintptr|bool|byte|rune|string|float32|float64|complex64|complex128|comparable|any)$"))
 (type_identifier) @identifier.type
-(field_identifier) @identifier.property
-(identifier) @identifier.variable
+
+((selector_expression
+	field: (field_identifier) @identifier.property) @_p1
+	(#not-has-parent? @_p1 "call_expression"))
+(field_declaration
+	  name: (field_identifier) @identifier.property)
+((identifier) @identifier.variable
+	(#not-has-parent? @identifier.variable function_declaration call_expression))
 
 ; we really would like a selector for packages
 (package_identifier) @identifier.type.package
