@@ -23,8 +23,7 @@
 		(function_type)
 	] (#set! role type)) @subtree))
 
-((interface_type (method_spec (field_identifier) @name) @subtree (#set! role method)))
-
+((interface_type (method_elem name: (field_identifier) @name) @subtree (#set! role method)))
 ((field_declaration (field_identifier) @name) @subtree (#set! role property))
 ; technically this should be an argument
 ((parameter_declaration name: (identifier) @name) @subtree (#set! role variable))
